@@ -214,6 +214,8 @@ jobs:
                   pnpm add "$1"
                   cp "$GITHUB_WORKSPACE/test/typescript/index.ts" .
                   "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --strict --noEmit index.ts
+            - name: Preview public npm publication
+              run: npm publish "$RUNNER_TEMP"/candidate/*.tgz --dry-run
             - uses: actions/upload-artifact@v7
               with:
                   name: npm-package

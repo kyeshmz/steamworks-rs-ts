@@ -47,7 +47,7 @@ See the [TypeScript declarations](client.d.ts) for supported calls and their sig
 
 For Deviation Game or an existing `steamworks.js` import, see [swap the dependency without changing game code](docs/deviation-game.md).
 
-Until the first npm release, build a tarball for your platform from this checkout:
+After the first public release, install with `npm install @kyeshmz/steamworks.ts`. Until then, build a tarball for your platform from this checkout:
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -100,7 +100,22 @@ The `Platform compatibility` gate requires all runtime and rejection tests to pa
 
 Use Conventional Commits (`fix:`, `feat:`, or `feat!:`). After CI passes on `main`, Release Please opens or updates a PR with the version and [changelog](CHANGELOG.md). Merging the release PR creates a GitHub release and publishes the tested tarball to npm.
 
-For the first publication, configure the repository secret `NPM_TOKEN` with publish access to `@kyeshmz/steamworks.ts`. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. A failed npm publication can be retried by dispatching the Publish workflow on the existing release tag.
+For automated releases:
+
+1. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so Release Please can open its version PR.
+2. For the first publication, set the repository secret `NPM_TOKEN` to an npm granular access token permitted to publish under `@kyeshmz` from CI. The `Platform CI` workflow publishes the verified multi-platform `.tgz` to `https://registry.npmjs.org/` with public access and provenance.
+3. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. To retry publication, dispatch `Platform CI` on the existing release tag.
+
+A maintainer can also publish the first version interactively, without setting a CI token. From this repository, select a successful `Platform CI` run **on `main` at the intended release commit**. Download its `npm-package` artifact into an empty directory, preview it, then publish the same file with an npm account that owns the scope:
+
+```sh
+release_dir=$(mktemp -d)
+gh run download "$RUN_ID" --name npm-package --dir "$release_dir"
+npm publish "$release_dir"/*.tgz --dry-run
+npm publish "$release_dir"/*.tgz
+```
+
+The package manifest sets the public registry and access level. A local build contains only the host binary; use the CI tarball for npm.
 
 ### Testing Electron
 

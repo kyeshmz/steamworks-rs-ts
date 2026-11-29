@@ -13,15 +13,20 @@ app="$run/app"
 mkdir -p "$app/src/main" "$run/tar" "$run/tmp"
 export TMPDIR="$run/tmp"
 cd "$root"
-if [ -n "${4:-}" ]; then
-    tarball=$(realpath "$4")
-    test -s "$tarball"
-else
-    corepack pnpm pack --pack-destination "$run/tar"
-    set -- "$run"/tar/*.tgz
-    test "$#" = 1 && test -s "$1"
-    tarball=$1
-fi
+case "${4:-}" in
+    npm:@kyeshmz/steamworks.ts@*) dependency=$4 ;;
+    '')
+        corepack pnpm pack --pack-destination "$run/tar"
+        set -- "$run"/tar/*.tgz
+        test "$#" = 1 && test -s "$1"
+        dependency="file:$1"
+        ;;
+    *)
+        tarball=$(realpath "$4")
+        test -s "$tarball"
+        dependency="file:$tarball"
+        ;;
+esac
 src=apps/electron-vite
 git -C "$game" show "$rev:$src/src/main/steamInterface.ts" > "$app/src/main/steamInterface.ts"
 git -C "$game" show "$rev:$src/src/types.ts" > "$app/src/types.ts"
@@ -29,13 +34,13 @@ git -C "$game" show "$rev:$src/electron-builder.yml" > "$app/electron-builder.ym
 git -C "$game" show "$rev:$src/package.json" > "$run/projector.json"
 git -C "$game" show "$rev:package.json" > "$run/workspace.json"
 cd "$app"
-node - "$tarball" <<'JS'
+node - "$dependency" <<'JS'
 const fs = require('node:fs')
 const game = require('../projector.json')
 fs.writeFileSync('package.json', JSON.stringify({
     name: 'deviation-steam-consumer', private: true, version: '1.0.0', main: 'main.cjs',
     packageManager: require('../workspace.json').packageManager,
-    dependencies: { 'steamworks.js': 'file:' + process.argv[2] },
+    dependencies: { 'steamworks.js': process.argv[2] },
     devDependencies: { electron: game.devDependencies.electron },
 }))
 JS

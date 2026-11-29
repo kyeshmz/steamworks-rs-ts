@@ -1,6 +1,11 @@
 {
     "name": "@kyeshmz/steamworks.ts",
     "version": "0.4.0",
+    "description": "Steamworks bindings for Node.js and Electron with prebuilt native addons and TypeScript declarations.",
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
     "packageManager": "pnpm@10.34.0",
     "main": "index.js",
     "types": "index.d.ts",
