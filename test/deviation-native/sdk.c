@@ -128,7 +128,7 @@ uint32_t SteamAPI_ISteamUser_GetAuthTicketForWebApi(void *self, const char *iden
         assert(strncmp(identity, "peer-", 5) == 0 && identity[5] >= '1' && identity[5] <= '5' && identity[6] == '\0');
         marker = (uint8_t)(identity[5] - '0');
     } else {
-        assert(strcmp(identity, "deviation-fixture") == 0);
+        assert(strcmp(identity, fixture_case("deviation-game") ? "outdraw-projector" : "deviation-fixture") == 0);
     }
     return make_ticket(168, marker);
 }

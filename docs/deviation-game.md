@@ -67,4 +67,4 @@ The offline checks do not contact the Steam Partner API. To try the **real accou
 sh test/deviation-game/pack.sh .. 9b95d74e94c3d12457a2b3edc24466440c6d72c8 live /path/to/verified-package.tgz
 ```
 
-The `live` mode loads the matching Valve library and runs the unmodified game's Steam adapter. It checks online status, identity, entitlement, the game's stat and achievement reads, and ticket issuance. The final ticket verification requires the game's normal `STEAM_API_KEY` and `STEAM_VERIFICATION_SECRET` in the local environment. Missing prerequisites fail the check rather than selecting a mock. This does not exercise a visible Shift+Tab overlay or an installed Steam depot launch.
+The `live` mode loads the matching Valve library and runs the game's Steam adapter. It checks online status, identity, entitlement, the game's stat and achievement reads, and ticket issuance. Verification of that ticket belongs on the game's backend; this probe does not need publisher credentials or test server-side login. It also does not exercise a visible Shift+Tab overlay or an installed Steam depot launch.

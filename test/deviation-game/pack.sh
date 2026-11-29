@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+unset STEAM_API_KEY STEAM_VERIFICATION_SECRET STEAM_TICKET_VERIFIER_TOKEN
 ulimit -c 0
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd)
 game=$(CDPATH='' cd "${1:?Pass the Deviation Game repository path}" && pwd)
@@ -69,8 +70,6 @@ unset E2E_DEBUG_STEAM E2E_STEAM_ID LD_PRELOAD LD_LIBRARY_PATH FIXTURE_CASE FIXTU
 export DEVIATION_STEAM_TEST_MODE="$mode"
 if [ "$mode" = live ]; then
     cmp "$sdk/libsteam_api.so" "$root/sdk/redistributable_bin/linux64/libsteam_api.so"
-else
-    unset STEAM_API_KEY STEAM_VERIFICATION_SECRET
 fi
 if [ "$mode" = fixture ]; then
     fixture=$(sh "$root/test/deviation-native/run.sh" "$app/node_modules/steamworks.js" sdk-path)
