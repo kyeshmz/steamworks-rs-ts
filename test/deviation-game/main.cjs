@@ -5,7 +5,7 @@ const { app, BrowserWindow } = require('electron')
 
 app.whenReady().then(async () => {
     assert.equal(app.isPackaged, true)
-    assert.equal(require('steamworks.js/package.json').name, '@kyeshmz/steamworks.ts')
+    assert.equal(require('steamworks.js/package.json').name, 'steamworks.ts')
     assert.equal(require.resolve('steamworks.js'), join(app.getAppPath(), 'node_modules/steamworks.js/index.js'))
     const sdk = require('steamworks.js')
     assert.equal(sdk.isInitialized(), false)

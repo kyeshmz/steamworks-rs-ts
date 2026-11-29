@@ -1,17 +1,17 @@
 # Use the fork as Deviation Game's `steamworks.js`
 
-Deviation Game imports `steamworks.js` in the Electron main process. Vite leaves that import external. Electron Builder unpacks `node_modules/steamworks.js/**` so the native addon can load its sibling Valve library. Keep **the dependency key** `steamworks.js`. Installing only `@kyeshmz/steamworks.ts` alongside it leaves the game on the original module.
+Deviation Game imports `steamworks.js` in the Electron main process. Vite leaves that import external. Electron Builder unpacks `node_modules/steamworks.js/**` so the native addon can load its sibling Valve library. Keep **the dependency key** `steamworks.js`. Installing only `steamworks.ts` alongside it leaves the game on the original module.
 
 ## Install a public release
 
 Once a version is on npm, run this from `apps/electron-vite` in `outdraw-turbo` (replace `<published-version>` with the exact version). Commit `package.json` and `pnpm-lock.yaml` together.
 
 ```sh
-corepack pnpm add --save-exact 'steamworks.js@npm:@kyeshmz/steamworks.ts@<published-version>'
+corepack pnpm add --save-exact 'steamworks.js@npm:steamworks.ts@<published-version>'
 node -p "require('steamworks.js/package.json').name"
 ```
 
-The result should be `@kyeshmz/steamworks.ts`. To check the registry install in a packaged projector, pass the same `npm:@kyeshmz/steamworks.ts@<published-version>` value to `test/deviation-game/pack.sh` as its fourth argument.
+The result should be `steamworks.ts`. To check the registry install in a packaged projector, pass the same `npm:steamworks.ts@<published-version>` value to `test/deviation-game/pack.sh` as its fourth argument.
 
 ## Try a local build
 
@@ -27,7 +27,7 @@ corepack pnpm pack --pack-destination target/packages/steamworks-0.13.1
 For a local trial, change this **one entry** in the game's `apps/electron-vite/package.json`:
 
 ```json
-"steamworks.js": "file:../../steamworks-rs-ts/target/packages/steamworks-0.13.1/kyeshmz-steamworks.ts-0.4.0.tgz"
+"steamworks.js": "file:../../steamworks-rs-ts/target/packages/steamworks-0.13.1/steamworks.ts-0.4.0.tgz"
 ```
 
 Run `corepack pnpm install` from the game workspace root to update its lockfile. No import, IPC handler, Vite external, or `asarUnpack` change is necessary. From `apps/electron-vite`, check what actually resolved:
@@ -36,7 +36,7 @@ Run `corepack pnpm install` from the game workspace root to update its lockfile.
 node -p "require('steamworks.js/package.json').name"
 ```
 
-Expect `@kyeshmz/steamworks.ts`. To switch back, restore the game's prior dependency (`^0.4.0` at the revision below) and its matching lockfile, then run `corepack pnpm install --frozen-lockfile`. The same check should now print `steamworks.js`.
+Expect `steamworks.ts`. To switch back, restore the game's prior dependency (`^0.4.0` at the revision below) and its matching lockfile, then run `corepack pnpm install --frozen-lockfile`. The same check should now print `steamworks.js`.
 
 A local build contains only the target you compiled. Use a tarball containing **all** release binaries for a multi-platform game build, including both `.node` files for the universal Mac app. A local `file:` path must be available on every machine that runs the install. Give a rebuilt tarball a fresh filename and update the dependency and lockfile together so the previous integrity hash cannot select stale bytes.
 

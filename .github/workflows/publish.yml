@@ -272,7 +272,7 @@ jobs:
                   echo '{"private":true,"dependencies":{"steamworks.js":"file:./steamworks.tgz"}}' > package.json
                   pnpm install --ignore-scripts --no-frozen-lockfile
                   "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --strict --noEmit --esModuleInterop consumer.ts
-                  node -e "require('node:assert/strict').equal(require('steamworks.js/package.json').name, '@kyeshmz/steamworks.ts')"
+                  node -e "require('node:assert/strict').equal(require('steamworks.js/package.json').name, 'steamworks.ts')"
                   node "$GITHUB_WORKSPACE/test/package-smoke.js" node_modules/steamworks.js
                   (cd node_modules/steamworks.js && node "$GITHUB_WORKSPACE/test/networking-sockets.js")
             - name: Compare the published 0.4.0 game dependency and ticket behavior
@@ -397,9 +397,9 @@ jobs:
                   gh release download "$TAG" --pattern '*.tgz' --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release"
                   cmp ./*.tgz "$RUNNER_TEMP"/release/*.tgz
                   tar -xOzf ./*.tgz package/package.json > manifest.json
-                  node -e "const p = require('./manifest.json'); if (p.name !== '@kyeshmz/steamworks.ts' || 'v' + p.version !== process.env.TAG) process.exit(1)"
+                  node -e "const p = require('./manifest.json'); if (p.name !== 'steamworks.ts' || 'v' + p.version !== process.env.TAG) process.exit(1)"
                   status=$(curl --silent --show-error -o registry.json -w '%{http_code}' \
-                      "https://registry.npmjs.org/@kyeshmz%2fsteamworks.ts/${TAG#v}")
+                      "https://registry.npmjs.org/steamworks.ts/${TAG#v}")
                   case "$status" in
                     404) npm publish ./*.tgz --access public --provenance ;;
                     200) expected="sha512-$(openssl dgst -sha512 -binary ./*.tgz | openssl base64 -A)"

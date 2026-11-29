@@ -14,7 +14,7 @@ mkdir -p "$app/src/main" "$run/tar" "$run/tmp"
 export TMPDIR="$run/tmp"
 cd "$root"
 case "${4:-}" in
-    npm:@kyeshmz/steamworks.ts@*) dependency=$4 ;;
+    npm:steamworks.ts@*) dependency=$4 ;;
     '')
         corepack pnpm pack --pack-destination "$run/tar"
         set -- "$run"/tar/*.tgz
@@ -45,7 +45,7 @@ fs.writeFileSync('package.json', JSON.stringify({
 }))
 JS
 corepack pnpm --ignore-workspace --config.node-linker=hoisted install --ignore-scripts
-node -e "const a=require('node:assert/strict'); a.equal(require('steamworks.js/package.json').name,'@kyeshmz/steamworks.ts'); a.equal(require.resolve('steamworks.js'),process.cwd()+'/node_modules/steamworks.js/index.js')"
+node -e "const a=require('node:assert/strict'); a.equal(require('steamworks.js/package.json').name,'steamworks.ts'); a.equal(require.resolve('steamworks.js'),process.cwd()+'/node_modules/steamworks.js/index.js')"
 "$game/node_modules/.bin/tsc" --strict --skipLibCheck --noEmit --esModuleInterop --types node,electron --target es2022 --module node16 src/main/steamInterface.ts
 "$game/node_modules/.bin/esbuild" src/main/steamInterface.ts --bundle --platform=node --format=cjs --external:steamworks.js --outfile=adapter.cjs
 cp "$root/test/deviation-game/main.cjs" .

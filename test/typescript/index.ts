@@ -1,4 +1,4 @@
-import * as steamworks from "@kyeshmz/steamworks.ts";
+import * as steamworks from "steamworks.ts";
 
 export function listenForServerValidation(check: (peer: bigint, status: number) => void) {
 	return steamworks.gameServer.onValidateAuthTicketResponse(event => check(event.steam_id, event.response));
