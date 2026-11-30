@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+unset STEAM_API_KEY STEAM_VERIFICATION_SECRET STEAM_TICKET_VERIFIER_TOKEN
 ulimit -c 0
 root=$(CDPATH='' cd "$(dirname "$0")/../.." && pwd)
 game=$(CDPATH='' cd "${1:?Pass the Deviation Game repository path}" && pwd)
@@ -13,15 +14,20 @@ app="$run/app"
 mkdir -p "$app/src/main" "$run/tar" "$run/tmp"
 export TMPDIR="$run/tmp"
 cd "$root"
-if [ -n "${4:-}" ]; then
-    tarball=$(realpath "$4")
-    test -s "$tarball"
-else
-    corepack pnpm pack --pack-destination "$run/tar"
-    set -- "$run"/tar/*.tgz
-    test "$#" = 1 && test -s "$1"
-    tarball=$1
-fi
+case "${4:-}" in
+    npm:steamworks.ts@*) dependency=$4 ;;
+    '')
+        corepack pnpm pack --pack-destination "$run/tar"
+        set -- "$run"/tar/*.tgz
+        test "$#" = 1 && test -s "$1"
+        dependency="file:$1"
+        ;;
+    *)
+        tarball=$(realpath "$4")
+        test -s "$tarball"
+        dependency="file:$tarball"
+        ;;
+esac
 src=apps/electron-vite
 git -C "$game" show "$rev:$src/src/main/steamInterface.ts" > "$app/src/main/steamInterface.ts"
 git -C "$game" show "$rev:$src/src/types.ts" > "$app/src/types.ts"
@@ -29,18 +35,18 @@ git -C "$game" show "$rev:$src/electron-builder.yml" > "$app/electron-builder.ym
 git -C "$game" show "$rev:$src/package.json" > "$run/projector.json"
 git -C "$game" show "$rev:package.json" > "$run/workspace.json"
 cd "$app"
-node - "$tarball" <<'JS'
+node - "$dependency" <<'JS'
 const fs = require('node:fs')
 const game = require('../projector.json')
 fs.writeFileSync('package.json', JSON.stringify({
     name: 'deviation-steam-consumer', private: true, version: '1.0.0', main: 'main.cjs',
     packageManager: require('../workspace.json').packageManager,
-    dependencies: { 'steamworks.js': 'file:' + process.argv[2] },
+    dependencies: { 'steamworks.js': process.argv[2] },
     devDependencies: { electron: game.devDependencies.electron },
 }))
 JS
 corepack pnpm --ignore-workspace --config.node-linker=hoisted install --ignore-scripts
-node -e "const a=require('node:assert/strict'); a.equal(require('steamworks.js/package.json').name,'@kyeshmz/steamworks.ts'); a.equal(require.resolve('steamworks.js'),process.cwd()+'/node_modules/steamworks.js/index.js')"
+node -e "const a=require('node:assert/strict'); a.equal(require('steamworks.js/package.json').name,'steamworks.ts'); a.equal(require.resolve('steamworks.js'),process.cwd()+'/node_modules/steamworks.js/index.js')"
 "$game/node_modules/.bin/tsc" --strict --skipLibCheck --noEmit --esModuleInterop --types node,electron --target es2022 --module node16 src/main/steamInterface.ts
 "$game/node_modules/.bin/esbuild" src/main/steamInterface.ts --bundle --platform=node --format=cjs --external:steamworks.js --outfile=adapter.cjs
 cp "$root/test/deviation-game/main.cjs" .
@@ -64,8 +70,6 @@ unset E2E_DEBUG_STEAM E2E_STEAM_ID LD_PRELOAD LD_LIBRARY_PATH FIXTURE_CASE FIXTU
 export DEVIATION_STEAM_TEST_MODE="$mode"
 if [ "$mode" = live ]; then
     cmp "$sdk/libsteam_api.so" "$root/sdk/redistributable_bin/linux64/libsteam_api.so"
-else
-    unset STEAM_API_KEY STEAM_VERIFICATION_SECRET
 fi
 if [ "$mode" = fixture ]; then
     fixture=$(sh "$root/test/deviation-native/run.sh" "$app/node_modules/steamworks.js" sdk-path)

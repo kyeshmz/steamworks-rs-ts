@@ -1,6 +1,6 @@
 # Named friends groups
 
-Get the `friends` namespace from `require('@kyeshmz/steamworks.ts').init(appId)`. Groups are the named tags the signed-in player created in the Steam friends UI. They are not relationship filters. `friends.getFriends(filter)` lists every friend matching a filter. The functions here list the player's own group names and each group's members.
+Get the `friends` namespace from `require('steamworks.ts').init(appId)`. Groups are the named tags the signed-in player created in the Steam friends UI. They are not relationship filters. `friends.getFriends(filter)` lists every friend matching a filter. The functions here list the player's own group names and each group's members.
 
 `friends.getFriendsGroups()` returns `Array<{ id, name }>` in Steam's order. Each `id` is Steam's signed 16-bit group ID. Pass that exact value back to the member read. Do not recompute or reorder it. The array is empty when the account has no groups. Steam allows a user at most 100 groups, so the enumeration reads no more than that.
 

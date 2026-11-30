@@ -3,7 +3,7 @@
 `init(appId)` initializes Steam once. Later calls with the active App ID or no argument reuse that client. A different explicit App ID throws without interrupting pending inventory requests or Workshop watchers. To change games, start a new process. If the first initialization fails, fix the cause and retry.
 
 ```js
-const { inventory } = require('@kyeshmz/steamworks.ts').init(appId)
+const { inventory } = require('steamworks.ts').init(appId)
 const { timestamp, items } = await inventory.getAllItems()
 if (items.length) {
     const ids = [items[0].itemId]

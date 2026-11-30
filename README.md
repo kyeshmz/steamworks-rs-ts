@@ -5,7 +5,7 @@
 
 **Steamworks.ts is an independently maintained fork of [ceifa/steamworks.js](https://github.com/ceifa/steamworks.js)** for Node.js and Electron games. It builds on the original Rust bindings with typed APIs for lobbies, achievements, inventory, networking, and dedicated servers.
 
-Development here continues independently after upstream activity slowed and [users asked for a maintained fork](https://github.com/ceifa/steamworks.js/issues/199). This project has its own roadmap and package name, `@kyeshmz/steamworks.ts`. It is neither an official upstream successor nor a Valve product.
+Development here continues independently after upstream activity slowed and [users asked for a maintained fork](https://github.com/ceifa/steamworks.js/issues/199). This project has its own roadmap and package name, `steamworks.ts`. It is neither an official upstream successor nor a Valve product.
 
 [Package website](website/) · [API reference](client.d.ts) · [Issue tracker](https://github.com/kyeshmz/steamworks-rs-ts/issues/1)
 
@@ -31,7 +31,7 @@ Pass an app ID to `init`, or omit it and provide a `steam_appid.txt` file.
 The example prints the Steam username and activates an achievement.
 
 ```js
-const steamworks = require('@kyeshmz/steamworks.ts')
+const steamworks = require('steamworks.ts')
 
 const client = steamworks.init(480)
 console.log(client.localplayer.getName())
@@ -47,7 +47,7 @@ See the [TypeScript declarations](client.d.ts) for supported calls and their sig
 
 For Deviation Game or an existing `steamworks.js` import, see [swap the dependency without changing game code](docs/deviation-game.md).
 
-Until the first npm release, build a tarball for your platform from this checkout:
+Install with `npm install steamworks.ts` once a public version is available, or build a tarball for your platform from this checkout:
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -58,7 +58,7 @@ corepack pnpm pack
 Then install the resulting `.tgz` in your game directory:
 
 ```sh
-pnpm add /path/to/kyeshmz-steamworks.ts-0.4.0.tgz
+pnpm add /path/to/steamworks.ts-0.4.0.tgz
 ```
 
 ### Electron
@@ -68,7 +68,7 @@ Initialize Steam in the Electron main process. Expose only the operations the re
 To make the steam overlay working, call the `electronEnableSteamOverlay` on the end of your `main.js` file:
 
 ```js
-require('@kyeshmz/steamworks.ts').electronEnableSteamOverlay()
+require('steamworks.ts').electronEnableSteamOverlay()
 ```
 
 For production, unpack the native addon and the matching Valve library **together** from the package's `dist/` directory. With Electron Builder, unpack the installed package path; for Deviation Game that is `node_modules/steamworks.js/**`. See the [packaged example and checks](docs/deviation-game.md#what-the-checks-cover).
@@ -100,7 +100,22 @@ The `Platform compatibility` gate requires all runtime and rejection tests to pa
 
 Use Conventional Commits (`fix:`, `feat:`, or `feat!:`). After CI passes on `main`, Release Please opens or updates a PR with the version and [changelog](CHANGELOG.md). Merging the release PR creates a GitHub release and publishes the tested tarball to npm.
 
-For the first publication, configure the repository secret `NPM_TOKEN` with publish access to `@kyeshmz/steamworks.ts`. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. A failed npm publication can be retried by dispatching the Publish workflow on the existing release tag.
+For automated releases:
+
+1. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so Release Please can open its version PR.
+2. For the first publication, set the repository secret `NPM_TOKEN` to an npm token permitted to publish `steamworks.ts` from CI. The `Platform CI` workflow publishes the verified multi-platform `.tgz` to `https://registry.npmjs.org/` with public access and provenance.
+3. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. To retry publication, dispatch `Platform CI` on the existing release tag.
+
+A maintainer can also publish the first version interactively, without setting a CI token. From this repository, select a successful `Platform CI` run **on `main` at the intended release commit**. Download its `npm-package` artifact into an empty directory, preview it, then publish the same file using the npm account that should own the package:
+
+```sh
+release_dir=$(mktemp -d)
+gh run download "$RUN_ID" --name npm-package --dir "$release_dir"
+npm publish "$release_dir"/*.tgz --dry-run
+npm publish "$release_dir"/*.tgz
+```
+
+The package manifest sets the public registry and access level. A local build contains only the host binary; use the CI tarball for npm.
 
 ### Testing Electron
 

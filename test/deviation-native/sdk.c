@@ -128,7 +128,7 @@ uint32_t SteamAPI_ISteamUser_GetAuthTicketForWebApi(void *self, const char *iden
         assert(strncmp(identity, "peer-", 5) == 0 && identity[5] >= '1' && identity[5] <= '5' && identity[6] == '\0');
         marker = (uint8_t)(identity[5] - '0');
     } else {
-        assert(strcmp(identity, "deviation-fixture") == 0);
+        assert(strcmp(identity, fixture_case("deviation-game") ? "outdraw-projector" : "deviation-fixture") == 0);
     }
     return make_ticket(168, marker);
 }
@@ -177,8 +177,8 @@ void SteamAPI_ManualDispatch_FreeLastCallback(int32_t pipe) {
 }
 __attribute__((destructor)) static void verify_cleanup(void) {
     if (fixture_case("deviation-game")) {
-        assert(next_handle == 2 && outstanding == 2 && canceled == 0 && stores >= 1 && name_reads >= 1 && id_reads >= 1);
-        fprintf(stderr, "fixture observed Fixture Steam player and SteamID64 76561198012345678 reads, 2 issued, 2 outstanding, 0 cancellations and %u stores\n", stores);
+        assert(next_handle == 1 && outstanding == 1 && canceled == 0 && stores >= 1 && name_reads >= 1 && id_reads >= 1);
+        fprintf(stderr, "fixture observed Fixture Steam player and SteamID64 76561198012345678 reads, 1 ticket issued and %u stores\n", stores);
     } else if (next_handle) {
         assert(outstanding == 0 && canceled == next_handle && stores >= 1);
         fprintf(stderr, "fixture observed %u cancellations and %u stores\n", canceled, stores);

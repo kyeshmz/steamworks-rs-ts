@@ -5,7 +5,7 @@ Run `gameServer` in its own Node process. Importing the package does not initial
 Provide the game's Steam App ID through your Steam launch environment or a development `steam_appid.txt` in the working directory. `product` identifies the product to the master server; it does not select the App ID. The host also needs Valve's dedicated-server runtime for its platform.
 
 ```js
-const { gameServer } = require('@kyeshmz/steamworks.ts')
+const { gameServer } = require('steamworks.ts')
 const product = process.env.GAME_PRODUCT
 if (!product) throw new Error('Set GAME_PRODUCT to your game’s product identifier')
 
