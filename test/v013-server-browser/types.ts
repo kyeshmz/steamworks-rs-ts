@@ -6,7 +6,7 @@ type Assert<T extends true> = T
 type Kinds = 'internet' | 'lan' | 'friends' | 'favorites' | 'history' | 'spectator'
 type CheckKinds = Assert<Equal<Parameters<typeof browser.requestList>[1], Kinds>>
 const typeCheck: CheckKinds = true
-const list = browser.requestList(3104020, 'internet', [{ key: 'map', value: 'island' }])
+const list = browser.requestList(480, 'internet', [{ key: 'map', value: 'island' }])
 const server = list.getServer(0)
 if (server) {
   const id: bigint = server.steamId

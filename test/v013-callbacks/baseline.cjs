@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const steam = require(process.argv[2])
-const client = steam.init(3104020)
+const client = steam.init(480)
 const callback = steam.SteamCallback
 const events = []
 const wait = () => new Promise(resolve => setTimeout(resolve, 80))

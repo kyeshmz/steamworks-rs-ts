@@ -2,7 +2,7 @@
 
 See the [implementation plan](implementation-plan.md) for the six previously confirmed gaps. The [generated ledger](parity-ledger.md) distinguishes reviewed operations, naming differences, and entries still awaiting comparison. Matching names do not establish behavioral parity.
 
-The [Steamworks 0.13 verification record](steamworks-013-verification.md) covers the separate Linux release and packaged Deviation Game compatibility checks.
+The [Steamworks 0.13 verification record](steamworks-013-verification.md) covers the Linux release and upstream package compatibility checks.
 
 ## What to do next
 

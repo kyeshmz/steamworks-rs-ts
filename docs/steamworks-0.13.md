@@ -6,7 +6,7 @@ The package uses the crates.io releases `steamworks = 0.13.1` and `steamworks-sy
 
 ## Existing callers
 
-The root import, relaunch check, `init`, and the [Deviation Game swap procedure](deviation-game.md) stay the same. Steam now initializes local user stats itself; there is no `RequestCurrentStats` call in SDK 1.64. A stats operation can still fail if Steam has no data or the stat is not configured.
+The root import, relaunch check and `init` keep their existing signatures. Steam now initializes local user stats itself; there is no `RequestCurrentStats` call in SDK 1.64. A stats operation can still fail if Steam has no data or the stat is not configured.
 
 The callback pump still runs in the addon. In 0.13 dropping a Rust `CallbackHandle` unregisters its event type, so the addon owns the native registration. As before, a caller may ignore the return value of `callback.register`; keep the JS handle if you want to call `disconnect()` later. A new listener of the same kind replaces the old one. Gamepad keyboard calls own their dismissal handles internally. The full-screen call returns the submitted UTF-8 string or `null`; the floating call returns `true` on dismissal and `false` if it cannot open. A second request of the same kind cannot replace one already waiting.
 
@@ -40,4 +40,4 @@ This is a comparison with the [previous Rust pin](https://github.com/Noxime/stea
 
 ## Reproduce the checks
 
-After `corepack pnpm install --frozen-lockfile` and `corepack pnpm run build`, run `corepack pnpm test:bindings`. On Linux x64 or ARM64 run `corepack pnpm test:steamworks-013`, `sh test/inventory-fixture/run.sh` and `sh test/game-server-fixture/run.sh`. The fixtures drive the public Node API with synthetic SDK responses, including out-of-order completions, listener replacement, release and timeouts. The [Deviation Game checks](deviation-game.md#what-the-checks-cover) separately exercise the unchanged adapter in a packaged Linux x64 Electron process.
+After `corepack pnpm install --frozen-lockfile` and `corepack pnpm run build`, run `corepack pnpm test:bindings`. On Linux x64 or ARM64 run `corepack pnpm test:steamworks-013`, `sh test/inventory-fixture/run.sh` and `sh test/game-server-fixture/run.sh`. The fixtures drive the public Node API with synthetic SDK responses, including out-of-order completions, listener replacement, release and timeouts. On Linux x64, `sh test/client-fixture/run.sh . overlap` checks concurrent authentication tickets.

@@ -4,7 +4,7 @@ const scenario = process.argv[3]
 const id = 76561198012345678n
 
 async function run() {
-    const client = steam.init(3104020)
+    const client = steam.init(480)
     assert.equal(client.stats.store(), true)
     const isWeb = scenario.includes('web') || scenario === 'overlap-failure' || scenario === 'overlap-length'
     const issue = (marker, seconds = 4) => isWeb

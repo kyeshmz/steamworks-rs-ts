@@ -1,7 +1,7 @@
 #define SteamAPI_ISteamApps_BIsAppInstalled fixture_unused_is_installed
 #define SteamAPI_ManualDispatch_GetNextCallback fixture_unused_next_callback
 #define SteamAPI_ManualDispatch_FreeLastCallback fixture_unused_free_callback
-#include "../deviation-native/sdk.c"
+#include "../client-fixture/sdk.c"
 #undef SteamAPI_ISteamApps_BIsAppInstalled
 #undef SteamAPI_ManualDispatch_GetNextCallback
 #undef SteamAPI_ManualDispatch_FreeLastCallback

@@ -10,4 +10,4 @@ Run `node -e "const s=require('.');require('node:assert/strict').equal(s.SteamCa
 ## Gotchas
 Do not call `init` for the loader check. Operations that need a Steam client require separate integration evidence.
 
-For a `steamworks.js` replacement, run the [Deviation Game consumer and packaging checks](../../../../docs/deviation-game.md#what-the-checks-cover). The package must resolve under the old name inside the Electron archive. The native fixture checks API results separately from loading the real redistributable.
+Install the tarball into an empty project and run `node -e "require('steamworks.ts')"` there to check the published layout. The [release workflow](../../../../.github/workflows/publish.yml) also checks Electron loading and compares the API with upstream.

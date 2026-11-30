@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const sdk = require(process.argv[2])
-const api = sdk.init(3104020)
+const api = sdk.init(480)
 async function main() {
 const id = 76561198012345678n
 assert.deepEqual(await api.leaderboards.downloadLeaderboardEntries('scores', api.leaderboards.LeaderboardDataRequest.GlobalAroundUser, -1, 1, 2), [

@@ -1,7 +1,7 @@
 # Koffi and Rust bindings
 
-This repository is a Rust N-API addon. The Outdraw projector trial uses a
-TypeScript binding that calls the same Steamworks flat C API through Koffi.
+This repository is a Rust N-API addon. An alternative is to call the
+Steamworks flat C API from TypeScript through Koffi.
 Both approaches expose Steam to JavaScript. They differ in where the binding
 lives, how it is built, and what can be checked before the game runs.
 

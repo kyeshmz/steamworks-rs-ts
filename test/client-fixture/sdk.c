@@ -9,11 +9,11 @@
 #include <time.h>
 
 static const uint64_t steam_id = UINT64_C(76561198012345678);
-static uint32_t app_id = 3104020;
+static uint32_t app_id = 480;
 static int32_t stat;
 static bool achievement;
 static uint32_t next_handle;
-static unsigned int outstanding, canceled, stores, canceled_mask, name_reads, id_reads;
+static unsigned int outstanding, canceled, stores, canceled_mask;
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 
 #pragma pack(push, 4)
@@ -45,7 +45,7 @@ bool SteamAPI_RestartAppIfNecessary(uint32_t id) {
 }
 int32_t SteamAPI_InitFlat(char *error) {
     const char *id = getenv("SteamAppId");
-    assert(id && strcmp(id, "3104020") == 0);
+    assert(id && strcmp(id, "480") == 0);
     return 0;
 }
 void SteamAPI_Shutdown(void) {}
@@ -58,8 +58,8 @@ void *SteamAPI_SteamUserStats_v013(void) { return &app_id; }
 void *SteamAPI_SteamApps_v008(void) { return &app_id; }
 void *SteamAPI_SteamApps_v009(void) { return &app_id; }
 uint32_t SteamAPI_ISteamUtils_GetAppID(void *self) { assert(self == &app_id); return app_id; }
-uint64_t SteamAPI_ISteamUser_GetSteamID(void *self) { assert(self == &app_id); id_reads++; return steam_id; }
-const char *SteamAPI_ISteamFriends_GetPersonaName(void *self) { assert(self == &app_id); name_reads++; return "Fixture Steam player"; }
+uint64_t SteamAPI_ISteamUser_GetSteamID(void *self) { assert(self == &app_id); return steam_id; }
+const char *SteamAPI_ISteamFriends_GetPersonaName(void *self) { assert(self == &app_id); return "Fixture Steam player"; }
 bool SteamAPI_ISteamApps_BIsAppInstalled(void *self, uint32_t id) { assert(self == &app_id); return id == app_id; }
 
 bool SteamAPI_ISteamUserStats_RequestCurrentStats(void *self) {
@@ -128,7 +128,7 @@ uint32_t SteamAPI_ISteamUser_GetAuthTicketForWebApi(void *self, const char *iden
         assert(strncmp(identity, "peer-", 5) == 0 && identity[5] >= '1' && identity[5] <= '5' && identity[6] == '\0');
         marker = (uint8_t)(identity[5] - '0');
     } else {
-        assert(strcmp(identity, fixture_case("deviation-game") ? "outdraw-projector" : "deviation-fixture") == 0);
+        assert(strcmp(identity, "fixture") == 0);
     }
     return make_ticket(168, marker);
 }
@@ -176,10 +176,7 @@ void SteamAPI_ManualDispatch_FreeLastCallback(int32_t pipe) {
     pthread_mutex_unlock(&lock);
 }
 __attribute__((destructor)) static void verify_cleanup(void) {
-    if (fixture_case("deviation-game")) {
-        assert(next_handle == 1 && outstanding == 1 && canceled == 0 && stores >= 1 && name_reads >= 1 && id_reads >= 1);
-        fprintf(stderr, "fixture observed Fixture Steam player and SteamID64 76561198012345678 reads, 1 ticket issued and %u stores\n", stores);
-    } else if (next_handle) {
+    if (next_handle) {
         assert(outstanding == 0 && canceled == next_handle && stores >= 1);
         fprintf(stderr, "fixture observed %u cancellations and %u stores\n", canceled, stores);
     }

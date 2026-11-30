@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const steam = require(process.argv[2])
-const remote = steam.init(3104020).remote_play
+const remote = steam.init(480).remote_play
 
 if (process.argv[3] === 'too-many') {
     assert.throws(() => remote.sessions(), /count exceeds limit/)

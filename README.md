@@ -27,7 +27,8 @@ The addon uses [`steamworks` 0.13.1](https://docs.rs/steamworks/0.13.1/steamwork
 
 ## API
 
-Pass an app ID to `init`, or omit it and provide a `steam_appid.txt` file.
+Pass your Steam app ID to `init`, or omit it and provide a `steam_appid.txt` file.
+`480` below is Valve's Spacewar sample app ID.
 The example prints the Steam username and activates an achievement.
 
 ```js
@@ -45,9 +46,13 @@ See the [TypeScript declarations](client.d.ts) for supported calls and their sig
 
 ## Installation
 
-For Deviation Game or an existing `steamworks.js` import, see [swap the dependency without changing game code](docs/deviation-game.md).
+Install the public package directly once published:
 
-Install with `npm install steamworks.ts` once a public version is available, or build a tarball for your platform from this checkout:
+```sh
+npm install steamworks.ts
+```
+
+To try it before publication, build a tarball for your platform from this checkout:
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -61,6 +66,8 @@ Then install the resulting `.tgz` in your game directory:
 pnpm add /path/to/steamworks.ts-0.4.0.tgz
 ```
 
+If you're migrating an existing app that imports `steamworks.js`, npm also supports `npm install steamworks.js@npm:steamworks.ts`. New apps can import `steamworks.ts` directly.
+
 ### Electron
 
 Initialize Steam in the Electron main process. Expose only the operations the renderer needs through a sandboxed [preload](test/electron/preload.js) and [main-process handlers](test/electron/main.js). The example keeps context isolation enabled and Node integration disabled.
@@ -71,7 +78,7 @@ To make the steam overlay working, call the `electronEnableSteamOverlay` on the 
 require('steamworks.ts').electronEnableSteamOverlay()
 ```
 
-For production, unpack the native addon and the matching Valve library **together** from the package's `dist/` directory. With Electron Builder, unpack the installed package path; for Deviation Game that is `node_modules/steamworks.js/**`. See the [packaged example and checks](docs/deviation-game.md#what-the-checks-cover).
+For production, unpack the native addon and matching Valve library **together**. With Electron Builder, include `node_modules/steamworks.ts/dist/**` in `asarUnpack` (use the installed dependency name if you chose an alias).
 
 
 ## How to build
@@ -82,7 +89,7 @@ From the repository root, run `corepack enable`, `pnpm install --frozen-lockfile
 
 ### CI coverage
 
-Open [public Platform CI runs](https://github.com/kyeshmz/steamworks-rs-ts/actions/workflows/publish.yml) and select a revision to see the results by CPU architecture. The [workflow](.github/workflows/publish.yml) builds **five native addons** and packs them into one tarball. The Node and Electron jobs install that tarball as `steamworks.js` and check the process architecture before loading it.
+Open [public Platform CI runs](https://github.com/kyeshmz/steamworks-rs-ts/actions/workflows/publish.yml) and select a revision to see the results by CPU architecture. The [workflow](.github/workflows/publish.yml) builds **five native addons** and packs them into one tarball. The Node and Electron jobs install and load `steamworks.ts` by its own name. A separate compatibility check covers the optional `steamworks.js` alias.
 
 | Operating system | Native CPU / process | Additional execution mode |
 |---|---|---|
