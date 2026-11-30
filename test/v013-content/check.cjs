@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const steam = require(process.argv[2])
 
 async function main() {
-    const { workshop, cloud, matchmaking } = steam.init(3104020)
+    const { workshop, cloud, matchmaking } = steam.init(480)
     assert.deepEqual(workshop.getSubscribedItems(), [18446744073709551614n, 42n])
     assert.deepEqual(workshop.getSubscribedItems(true), [18446744073709551614n, 42n])
     process.env.CONTENT_OVERSIZED_SUBSCRIPTIONS = '1'
@@ -98,7 +98,7 @@ async function main() {
     console.log('content fixture passed')
 }
 async function timeoutCase() {
-    const { cloud, workshop } = steam.init(3104020)
+    const { cloud, workshop } = steam.init(480)
     if (process.env.FIXTURE_CASE === 'content-timeout-create') {
         await assert.rejects(workshop.createItem(), /Timed out waiting for create item callback/)
     } else if (process.env.FIXTURE_CASE === 'content-timeout-query') {

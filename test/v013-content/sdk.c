@@ -1,6 +1,6 @@
 #define SteamAPI_ManualDispatch_GetNextCallback base_GetNextCallback
 #define SteamAPI_ManualDispatch_FreeLastCallback base_FreeLastCallback
-#include "../deviation-native/sdk.c"
+#include "../client-fixture/sdk.c"
 #undef SteamAPI_ManualDispatch_GetNextCallback
 #undef SteamAPI_ManualDispatch_FreeLastCallback
 

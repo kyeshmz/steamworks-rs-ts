@@ -83,7 +83,7 @@ assert.equal(result[1].error, 8n)
 console.log('Networking validation and batch SDK fixture passed')
 
 async function callbackChecks() {
-    native.init(3104020)
+    native.init(480)
     assert.deepEqual(messages.getSessionConnectionInfo(76561198012345678n), {
         state: 3, steamId64: 76561198012345678n, listenSocket: 99,
         endReason: 42, ping: 27, qualityLocal: 0.5, qualityRemote: 0.75,

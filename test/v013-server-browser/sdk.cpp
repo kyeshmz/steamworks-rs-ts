@@ -23,7 +23,7 @@ struct Request {
 static Request *create(uint32 app, MatchMakingKeyValuePair_t **filters, uint32 count,
                        ISteamMatchmakingServerListResponse *response) {
     Guard guard;
-    assert(app == 3104020);
+    assert(app == 480);
     assert(response);
     if (count) {
         assert(count == 2 && filters && filters[0] && filters[1]);

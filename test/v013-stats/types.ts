@@ -1,6 +1,6 @@
 import { init } from '../..'
 
-const { stats, achievement } = init(3104020)
+const { stats, achievement } = init(480)
 const game: Promise<bigint> = stats.requestGlobalStats(7)
 const integer: number | null = stats.getUserStatInt(123n, 'score')
 const decimal: number | null = stats.getUserStatFloat(123n, 'speed')

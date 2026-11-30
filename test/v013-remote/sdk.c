@@ -1,4 +1,4 @@
-#include "../deviation-native/sdk.c"
+#include "../client-fixture/sdk.c"
 
 void *SteamAPI_SteamRemotePlay_v004(void) { return &app_id; }
 uint32_t SteamAPI_ISteamRemotePlay_GetSessionCount(void *self) {

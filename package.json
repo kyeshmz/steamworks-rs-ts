@@ -23,7 +23,6 @@
         "dist/*",
         "index.js",
         "*.d.ts",
-        "docs/deviation-game.md",
         "docs/steamworks-0.13.md",
         "docs/remote-play.md",
         "docs/server-browser.md",
