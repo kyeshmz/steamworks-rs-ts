@@ -111,7 +111,13 @@ For automated releases:
 
 1. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so Release Please can open its version PR.
 2. For the first publication, set the repository secret `NPM_TOKEN` to an npm token permitted to publish `@kyeshmz/steamworks.ts` from CI. The `Platform CI` workflow publishes the verified multi-platform `.tgz` to `https://registry.npmjs.org/` with public access and provenance.
-3. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. To retry publication, dispatch `Platform CI` on the existing release tag.
+3. After the package exists, configure npm trusted publishing and remove any bootstrap token. With npm 11.15 or newer and account 2FA:
+
+   ```sh
+   npx npm@latest trust github @kyeshmz/steamworks.ts --repo kyeshmz/steamworks-rs-ts --file publish.yml --allow-publish
+   ```
+
+   The workflow runs `npm publish`, so the configuration needs `--allow-publish`; new configurations otherwise allow only staged publishing. A configuration expires unless a publish uses it within two days, so merge the next release PR soon after creating it. To retry publication, dispatch `Platform CI` on the existing release tag.
 
 A maintainer can also publish the first version interactively, without setting a CI token. From this repository, select a successful `Platform CI` run **on `main` at the intended release commit**. Download its `npm-package` artifact into an empty directory, preview it, then publish the same file using the npm account that should own the package:
 
