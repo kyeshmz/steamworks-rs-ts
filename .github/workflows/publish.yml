@@ -248,7 +248,9 @@ jobs:
               with:
                   node-version: ${{ matrix.node }}
                   architecture: ${{ matrix.cpu.arch }}
-            - run: pnpm install --frozen-lockfile
+            # TypeScript 7's native tsc finds lib.d.ts beside its own path, which resolves to the
+            # pnpm store when Windows hardlinks the binary.
+            - run: pnpm install --frozen-lockfile ${{ runner.os == 'Windows' && '--package-import-method=copy' || '' }}
             - uses: actions/download-artifact@v8
               with:
                   name: npm-package
