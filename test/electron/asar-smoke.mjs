@@ -44,5 +44,7 @@ try {
         throw new Error(`Packaged app exited with ${result.status ?? result.signal ?? result.error}`)
     }
 } finally {
-    await rm(work, { recursive: true, force: true })
+    await rm(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 }).catch(error => {
+        console.warn(`Could not remove ${work}: ${error.message}`)
+    })
 }
