@@ -316,6 +316,15 @@ jobs:
                   else
                       pnpm exec electron test/electron-package-smoke.cjs "$RUNNER_TEMP/package-consumer" --mute-audio
                   fi
+            - name: Load the release package from a packaged ASAR app
+              if: matrix.node == 22
+              shell: bash
+              run: |
+                  if [[ "$RUNNER_OS" == Linux ]]; then
+                      xvfb-run -a pnpm --dir test/electron exec node asar-smoke.mjs "$RUNNER_TEMP/package-consumer" --no-sandbox
+                  else
+                      pnpm --dir test/electron exec node asar-smoke.mjs "$RUNNER_TEMP/package-consumer"
+                  fi
 
     unsupported-windows-process:
         name: Unsupported process guard / Windows ${{ matrix.process }}
