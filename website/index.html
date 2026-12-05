@@ -52,9 +52,9 @@
     <section id="start" class="shell start" aria-labelledby="first">
       <div><p class="section-id">02 <b>/</b> Quickstart</p><h2 id="first">Meet your first player<span>.</span></h2>
       <p><a href="https://github.com/kyeshmz/steamworks-rs-ts#installation">Build and pack the native addon</a> for your platform. From your game directory, install the resulting tarball using its local path.</p>
-      <div class="command"><code id="command">pnpm add /path/to/steamworks.ts-0.4.0.tgz</code><button type="button" id="copy" hidden>Copy</button></div><div class="feedback" role="status" id="status"></div></div>
+      <div class="command"><code id="command">pnpm add /path/to/kyeshmz-steamworks.ts-0.4.0.tgz</code><button type="button" id="copy" hidden>Copy</button></div><div class="feedback" role="status" id="status"></div></div>
       <div class="sample"><div class="file"><span>client.cjs</span><span>JavaScript</span></div><pre><code><span class="kw">const</span> steamworks = require(
-  <span class="str">'steamworks.ts'</span>
+  <span class="str">'@kyeshmz/steamworks.ts'</span>
 )
 <span class="kw">const</span> client = steamworks.init(<span class="num">480</span>)
 console.log(client.localplayer.getName())</code></pre><p>With Steam running and signed in, run <code>node client.cjs</code> to print your Steam display name. App ID 480 is Spacewar.</p></div>

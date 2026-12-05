@@ -1,6 +1,6 @@
 # Push-to-talk voice
 
-Get the `voice` namespace from `require('steamworks.ts').init(appId)`. Initialization does not turn on the microphone. The addon never sends, plays, or saves audio.
+Get the `voice` namespace from `require('@kyeshmz/steamworks.ts').init(appId)`. Initialization does not turn on the microphone. The addon never sends, plays, or saves audio.
 
 1. When the player presses the talk key, call `voice.startVoiceRecording()`.
 2. Once per frame, call `voice.getVoice()`. A nonempty `Buffer` contains one compressed Steam Voice chunk. An empty buffer means no data is ready. Poll on a later frame rather than looping.

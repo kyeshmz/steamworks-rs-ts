@@ -5,7 +5,7 @@
 
 **Steamworks.ts is an independently maintained fork of [ceifa/steamworks.js](https://github.com/ceifa/steamworks.js)** for Node.js and Electron games. It builds on the original Rust bindings with typed APIs for lobbies, achievements, inventory, networking, and dedicated servers.
 
-Development here continues independently after upstream activity slowed and [users asked for a maintained fork](https://github.com/ceifa/steamworks.js/issues/199). This project has its own roadmap and package name, `steamworks.ts`. It is neither an official upstream successor nor a Valve product.
+Development here continues independently after upstream activity slowed and [users asked for a maintained fork](https://github.com/ceifa/steamworks.js/issues/199). This project has its own roadmap and package name, `@kyeshmz/steamworks.ts`. It is neither an official upstream successor nor a Valve product.
 
 [Package website](website/) · [API reference](client.d.ts) · [Issue tracker](https://github.com/kyeshmz/steamworks-rs-ts/issues/1)
 
@@ -32,7 +32,7 @@ Pass your Steam app ID to `init`, or omit it and provide a `steam_appid.txt` fil
 The example prints the Steam username and activates an achievement.
 
 ```js
-const steamworks = require('steamworks.ts')
+const steamworks = require('@kyeshmz/steamworks.ts')
 
 const client = steamworks.init(480)
 console.log(client.localplayer.getName())
@@ -49,7 +49,7 @@ See the [TypeScript declarations](client.d.ts) for supported calls and their sig
 Install the public package directly once published:
 
 ```sh
-npm install steamworks.ts
+npm install @kyeshmz/steamworks.ts
 ```
 
 To try it before publication, build a tarball for your platform from this checkout:
@@ -63,10 +63,10 @@ corepack pnpm pack
 Then install the resulting `.tgz` in your game directory:
 
 ```sh
-pnpm add /path/to/steamworks.ts-0.4.0.tgz
+pnpm add /path/to/kyeshmz-steamworks.ts-0.4.0.tgz
 ```
 
-If you're migrating an existing app that imports `steamworks.js`, npm also supports `npm install steamworks.js@npm:steamworks.ts`. New apps can import `steamworks.ts` directly.
+If you're migrating an existing app that imports `steamworks.js`, npm also supports `npm install steamworks.js@npm:@kyeshmz/steamworks.ts`. New apps can import `@kyeshmz/steamworks.ts` directly.
 
 ### Electron
 
@@ -75,10 +75,10 @@ Initialize Steam in the Electron main process. Expose only the operations the re
 To make the steam overlay working, call the `electronEnableSteamOverlay` on the end of your `main.js` file:
 
 ```js
-require('steamworks.ts').electronEnableSteamOverlay()
+require('@kyeshmz/steamworks.ts').electronEnableSteamOverlay()
 ```
 
-For production, unpack the native addon and matching Valve library **together**. With Electron Builder, include `node_modules/steamworks.ts/dist/**` in `asarUnpack` (use the installed dependency name if you chose an alias).
+For production, unpack the native addon and matching Valve library **together**. With Electron Builder, include `node_modules/@kyeshmz/steamworks.ts/dist/**` in `asarUnpack` (use the installed dependency name if you chose an alias).
 
 
 ## How to build
@@ -89,7 +89,7 @@ From the repository root, run `corepack enable`, `pnpm install --frozen-lockfile
 
 ### CI coverage
 
-Open [public Platform CI runs](https://github.com/kyeshmz/steamworks-rs-ts/actions/workflows/publish.yml) and select a revision to see the results by CPU architecture. The [workflow](.github/workflows/publish.yml) builds **five native addons** and packs them into one tarball. The Node and Electron jobs install and load `steamworks.ts` by its own name. A separate compatibility check covers the optional `steamworks.js` alias.
+Open [public Platform CI runs](https://github.com/kyeshmz/steamworks-rs-ts/actions/workflows/publish.yml) and select a revision to see the results by CPU architecture. The [workflow](.github/workflows/publish.yml) builds **five native addons** and packs them into one tarball. The Node and Electron jobs install and load `@kyeshmz/steamworks.ts` by its own name. A separate compatibility check covers the optional `steamworks.js` alias.
 
 | Operating system | Native CPU / process | Additional execution mode |
 |---|---|---|
@@ -110,7 +110,7 @@ Use Conventional Commits (`fix:`, `feat:`, or `feat!:`). After CI passes on `mai
 For automated releases:
 
 1. Enable **Allow GitHub Actions to create and approve pull requests** in the repository's Actions settings so Release Please can open its version PR.
-2. For the first publication, set the repository secret `NPM_TOKEN` to an npm token permitted to publish `steamworks.ts` from CI. The `Platform CI` workflow publishes the verified multi-platform `.tgz` to `https://registry.npmjs.org/` with public access and provenance.
+2. For the first publication, set the repository secret `NPM_TOKEN` to an npm token permitted to publish `@kyeshmz/steamworks.ts` from CI. The `Platform CI` workflow publishes the verified multi-platform `.tgz` to `https://registry.npmjs.org/` with public access and provenance.
 3. After the package exists, configure npm trusted publishing for `kyeshmz/steamworks-rs-ts`, workflow `publish.yml`, and remove the bootstrap token. To retry publication, dispatch `Platform CI` on the existing release tag.
 
 A maintainer can also publish the first version interactively, without setting a CI token. From this repository, select a successful `Platform CI` run **on `main` at the intended release commit**. Download its `npm-package` artifact into an empty directory, preview it, then publish the same file using the npm account that should own the package:

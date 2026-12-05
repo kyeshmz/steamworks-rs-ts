@@ -252,7 +252,7 @@ jobs:
             - uses: actions/download-artifact@v8
               with:
                   name: npm-package
-            - name: Install steamworks.ts and check its native API
+            - name: Install @kyeshmz/steamworks.ts and check its native API
               shell: bash
               env:
                   HOST_CPU: ${{ runner.arch }}
@@ -269,12 +269,12 @@ jobs:
                   cp ./*.tgz "$consumer/steamworks.tgz"
                   cp test/typescript/index.ts "$consumer/"
                   cd "$consumer"
-                  echo '{"private":true,"dependencies":{"steamworks.ts":"file:./steamworks.tgz"}}' > package.json
+                  echo '{"private":true,"dependencies":{"@kyeshmz/steamworks.ts":"file:./steamworks.tgz"}}' > package.json
                   pnpm install --ignore-scripts --no-frozen-lockfile
                   "$GITHUB_WORKSPACE/node_modules/.bin/tsc" --strict --noEmit index.ts
-                  node -e "require('node:assert/strict').equal(require('steamworks.ts').isInitialized(), false)"
-                  node "$GITHUB_WORKSPACE/test/package-smoke.js" node_modules/steamworks.ts
-                  (cd node_modules/steamworks.ts && node "$GITHUB_WORKSPACE/test/networking-sockets.js")
+                  node -e "require('node:assert/strict').equal(require('@kyeshmz/steamworks.ts').isInitialized(), false)"
+                  node "$GITHUB_WORKSPACE/test/package-smoke.js" node_modules/@kyeshmz/steamworks.ts
+                  (cd node_modules/@kyeshmz/steamworks.ts && node "$GITHUB_WORKSPACE/test/networking-sockets.js")
             - name: Check the legacy import alias and compare upstream 0.4.0 behavior
               if: matrix.cpu.platform == 'linux' && matrix.cpu.arch == 'x64' && matrix.node == 22
               shell: bash
@@ -287,14 +287,14 @@ jobs:
                   echo '{"private":true,"dependencies":{"steamworks.js":"file:./steamworks.tgz"}}' > "$alias_dir/package.json"
                   pnpm --dir "$alias_dir" install --ignore-scripts --no-frozen-lockfile
                   pnpm exec tsc --strict --noEmit --esModuleInterop "$alias_dir/alias.ts"
-                  (cd "$alias_dir" && node -e "require('node:assert/strict').equal(require('steamworks.js/package.json').name, 'steamworks.ts'); require('steamworks.js')")
+                  (cd "$alias_dir" && node -e "require('node:assert/strict').equal(require('steamworks.js/package.json').name, '@kyeshmz/steamworks.ts'); require('steamworks.js')")
                   echo '{"private":true,"dependencies":{"steamworks.js":"0.4.0"}}' > "$reference/package.json"
                   pnpm --dir "$reference" install --ignore-scripts --no-frozen-lockfile
-                  node test/upstream-compat/surface.cjs "$reference/node_modules/steamworks.js" "$consumer/node_modules/steamworks.ts"
+                  node test/upstream-compat/surface.cjs "$reference/node_modules/steamworks.js" "$consumer/node_modules/@kyeshmz/steamworks.ts"
                   sh test/client-fixture/run.sh "$reference/node_modules/steamworks.js"
                   BASELINE_PACKAGE="$reference/node_modules/steamworks.js" sh test/v013-callbacks/run.sh
-                  sh test/client-fixture/run.sh "$consumer/node_modules/steamworks.ts"
-                  sh test/client-fixture/run.sh "$consumer/node_modules/steamworks.ts" overlap
+                  sh test/client-fixture/run.sh "$consumer/node_modules/@kyeshmz/steamworks.ts"
+                  sh test/client-fixture/run.sh "$consumer/node_modules/@kyeshmz/steamworks.ts" overlap
             - name: Load the release package in Electron
               if: matrix.node == 22
               shell: bash
@@ -403,9 +403,9 @@ jobs:
                   gh release download "$TAG" --pattern '*.tgz' --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release"
                   cmp ./*.tgz "$RUNNER_TEMP"/release/*.tgz
                   tar -xOzf ./*.tgz package/package.json > manifest.json
-                  node -e "const p = require('./manifest.json'); if (p.name !== 'steamworks.ts' || 'v' + p.version !== process.env.TAG) process.exit(1)"
+                  node -e "const p = require('./manifest.json'); if (p.name !== '@kyeshmz/steamworks.ts' || 'v' + p.version !== process.env.TAG) process.exit(1)"
                   status=$(curl --silent --show-error -o registry.json -w '%{http_code}' \
-                      "https://registry.npmjs.org/steamworks.ts/${TAG#v}")
+                      "https://registry.npmjs.org/@kyeshmz%2fsteamworks.ts/${TAG#v}")
                   case "$status" in
                     404) npm publish ./*.tgz --access public --provenance ;;
                     200) expected="sha512-$(openssl dgst -sha512 -binary ./*.tgz | openssl base64 -A)"

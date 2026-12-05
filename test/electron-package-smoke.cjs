@@ -9,8 +9,8 @@ app.whenReady().then(async () => {
     assert.equal(process.platform, process.env.EXPECTED_PLATFORM)
     assert.equal(process.arch, process.env.EXPECTED_ARCH)
     const consumerRequire = createRequire(path.resolve(process.argv[2], 'package.json'))
-    assert.equal(consumerRequire('steamworks.ts').isInitialized(), false)
-    await verify(path.dirname(consumerRequire.resolve('steamworks.ts/package.json')))
+    assert.equal(consumerRequire('@kyeshmz/steamworks.ts').isInitialized(), false)
+    await verify(path.dirname(consumerRequire.resolve('@kyeshmz/steamworks.ts/package.json')))
     console.log(`Electron ${process.versions.electron} verified the package on ${process.platform}-${process.arch}`)
     app.exit(0)
 }).catch(error => {
