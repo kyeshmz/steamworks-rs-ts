@@ -35,5 +35,7 @@ export default function main() {
 	});
 	const items = client.inventory.getAllItems().then(result => result.items.map(item => item.itemId));
 	const itemIds: Promise<bigint[]> = items;
-	return { friends, groupMembers, board, itemIds };
+	const overlayEnabled: boolean = client.utils.isOverlayEnabled();
+	const deleted: Promise<void> = client.workshop.deleteItem(123n);
+	return { friends, groupMembers, board, itemIds, overlayEnabled, deleted };
 }
