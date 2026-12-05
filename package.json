@@ -28,6 +28,7 @@
         "docs/server-browser.md",
         "docs/game-server.md",
         "docs/koffi-vs-rust.md",
+        "docs/electron-packaging.md",
         "README.md",
         "CHANGELOG.md"
     ],

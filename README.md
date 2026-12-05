@@ -78,7 +78,7 @@ To make the steam overlay working, call the `electronEnableSteamOverlay` on the 
 require('@kyeshmz/steamworks.ts').electronEnableSteamOverlay()
 ```
 
-For production, unpack the native addon and matching Valve library **together**. With Electron Builder, include `node_modules/@kyeshmz/steamworks.ts/dist/**` in `asarUnpack` (use the installed dependency name if you chose an alias). With Electron Packager, pass `asar: { unpack: '*.{node,dll,dylib,so}' }`, as the [example build](test/electron/build.mjs) does. On every platform in CI, [a packaged app](test/electron/asar-smoke.mjs) loads the addon from `app.asar.unpacked` this way.
+For production, unpack the native addon and matching Valve library **together**. With Electron Builder, include `node_modules/@kyeshmz/steamworks.ts/dist/**` in `asarUnpack` (use the installed dependency name if you chose an alias). With Electron Packager, pass `asar: { unpack: '*.{node,dll,dylib,so}' }`, as the [example build](test/electron/build.mjs) does. On every platform in CI, [a packaged app](test/electron/asar-smoke.mjs) loads the addon from `app.asar.unpacked` this way. See [Packaging Electron apps](docs/electron-packaging.md) for Forge, and for the macOS entitlements Steam needs. This project never notarizes builds.
 
 
 ## How to build
