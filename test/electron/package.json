@@ -3,7 +3,7 @@
     "version": "0.0.0",
     "private": true,
     "dependencies": {
-        "steamworks.ts": "workspace:*"
+        "@kyeshmz/steamworks.ts": "workspace:*"
     },
     "devDependencies": {
         "@electron/packager": "20.3.1",

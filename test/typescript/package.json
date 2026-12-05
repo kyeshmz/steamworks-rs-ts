@@ -2,7 +2,7 @@
     "name": "steamworks.js-typescript-test",
     "private": true,
     "dependencies": {
-        "steamworks.ts": "workspace:*"
+        "@kyeshmz/steamworks.ts": "workspace:*"
     },
     "devDependencies": {
         "typescript": "7.0.2"

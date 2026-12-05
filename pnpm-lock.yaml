@@ -30,7 +30,7 @@ importers:
 
   test/electron:
     dependencies:
-      steamworks.ts:
+      '@kyeshmz/steamworks.ts':
         specifier: workspace:*
         version: link:../..
     devDependencies:
@@ -43,7 +43,7 @@ importers:
 
   test/typescript:
     dependencies:
-      steamworks.ts:
+      '@kyeshmz/steamworks.ts':
         specifier: workspace:*
         version: link:../..
     devDependencies:
