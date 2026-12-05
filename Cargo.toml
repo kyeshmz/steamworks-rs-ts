@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 napi = { version = "3", features = ["tokio_rt", "napi6", "serde-json"] }
-napi-derive = "3.6.10"
+napi-derive = "3.7.2"
 lazy_static = "1.5.1"
 tokio = { version = "1.54.1", features = ["sync", "time"] }
 steamworks = { version = "=0.13.1", features = ["serde", "raw-bindings"] }
@@ -16,8 +16,8 @@ serde = "1"
 serde_json = "1"
 
 [build-dependencies]
-napi-build = "2.6.0"
-cc = "1.10.0"
+napi-build = "2.7.0"
+cc = "1.13.0"
 
 [profile.release]
 lto = true
