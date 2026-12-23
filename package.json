@@ -37,7 +37,7 @@
         "@napi-rs/cli": "3.11.1",
         "electron": "45.6.1",
         "rimraf": "6.1.4",
-        "typescript": "7.0.2"
+        "typescript": "7.1.2"
     },
     "dependencies": {
         "@types/node": "26.6.11"
